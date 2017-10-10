@@ -18,9 +18,6 @@ Una vez dentro, debe escribirse lo siguiente (la primera línea es experimental)
  mysql> GRANT ALL PRIVILEGES ON dolibarr.* TO 'dolibarr'@'localhost';
  mysql> FLUSH PRIVILEGES;
 
-== ID's de módulos ==
-Se reservó el rango que va desde el 432200 al 432399. Más información en: https://wiki.dolibarr.org/index.php/List_of_modules_id.
-
 == Tipos de documento a soportar ==
 * '''33 - Factura Electrónica'''
 * 34 - Factura No Afecta o Exenta Electrónica
