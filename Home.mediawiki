@@ -298,8 +298,8 @@ Un nuevo módulo debe tener al menos un archivo de descripción, el cual debe ir
 ** [http://www.sii.cl/factura_electronica/curso/index.html Curso en sitio web del SII]
 
 === Más ===
-* https://exsoft.cl/fexso.php
-* https://blog.libredte.cl/index.php/2016/11/24/video-tutoriales-proceso-certificacion-dte/
-* http://gddte.cl/gddte.cl/
-* https://www.facto.cl/demo/
-* http://www.appoctava.cl/ws/documentacion-factura-electronica-php/
+* [https://exsoft.cl/fexso.php https://exsoft.cl/fexso.php]
+* [https://blog.libredte.cl/index.php/2016/11/24/video-tutoriales-proceso-certificacion-dte/ Video tutoriales proceso certificación DTE]
+* [http://gddte.cl/gddte.cl/ http://gddte.cl/gddte.cl/]
+* [https://www.facto.cl/demo/ https://www.facto.cl/demo/]
+* [http://www.appoctava.cl/ws/documentacion-factura-electronica-php/ API Factura Electrónica Chile - Documentación Métodos PHP]
