@@ -35,28 +35,28 @@ Una vez dentro, debe escribirse lo siguiente (la primera línea es experimental)
 == Código de Autorización de Folios - CAF ==
 === Ejemplo ===
 Más información: http://www.sii.cl/factura_electronica/instructivo_emision.pdf#page=8
- &lt;AUTORIZACION&gt;
- &lt;CAF version="1.0"&gt;
- &lt;DA&gt;
- &lt;RE&gt;&lt;/RE&gt;
- &lt;RS&gt;&lt;/RS&gt;
- &lt;TD&gt;&lt;/TD&gt;
- &lt;RNG&gt;
- &lt;D&gt;&lt;/D&gt;
- &lt;H&gt;&lt;/H&gt;
- &lt;/RNG&gt;
- &lt;FA&gt;&lt;/FA&gt;
- &lt;RSAPK&gt;
- &lt;M&gt;&lt;/M&gt;
- &lt;E&gt;&lt;/E&gt;
- &lt;/RSAPK&gt;
- &lt;IDK&gt;&lt;IDK&gt;
- &lt;/DA&gt;
- &lt;FRMA&gt;&lt;FRMA&gt;
- &lt;/CAF&gt;
- &lt;RSASK&gt;&lt;/RSASK&gt;
- &lt;RSAPUBK&gt;&lt;/RSAPUBK&gt;
- &lt;/AUTORIZACION&gt;
+ <AUTORIZACION>
+ <CAF version="1.0">
+ <DA>
+ <RE></RE>
+ <RS></RS>
+ <TD></TD>
+ <RNG>
+ <D></D>
+ <H></H>
+ </RNG>
+ <FA></FA>
+ <RSAPK>
+ <M></M>
+ <E></E>
+ </RSAPK>
+ <IDK><IDK>
+ </DA>
+ <FRMA><FRMA>
+ </CAF>
+ <RSASK></RSASK>
+ <RSAPUBK></RSAPUBK>
+ </AUTORIZACION>
 
 == Timbre electrónico ==
 === Glosario ===
@@ -88,7 +88,7 @@ Más información: http://www.sii.cl/factura_electronica/instructivo_emision.pdf
 ** FRMT: Firma del Timbre Electrónico (en formato SHA1+RSA)
 
 === Notas importantes ===
-* Se deben convertir los caracteres especiales como <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&quot;</code> y <code>&apos;</code> al formato HTML.
+* Se deben convertir los caracteres especiales como <code>&</code>, <code><</code>, <code>></code>, <code>"</code> y <code>'</code> al formato HTML.
 * Los otros caracteres especiales, como la eñe y acentos, se deben codificar en ISO-8859-1.
 * Solo en el caso de las boletas, si no se conocen los datos del cliente, se define el RUT como <code>66666666-6</code>.
 
@@ -96,10 +96,10 @@ Más información: http://www.sii.cl/factura_electronica/instructivo_emision.pdf
 Estos se extrajeron de documentos reales, usando la aplicación de Android [https://play.google.com/store/apps/details?id=mobi.pdf417 PDF417 Barcode Scan Demo App]
 
 ==== Boleta de Tottus ====
- &lt;TED version="1.0"&gt;&lt;DD&gt;&lt;RE&gt;78627210-6&lt;/RE&gt;&lt;TD&gt;39&lt;/TD&gt;&lt;F&gt;264307787&lt;/F&gt;&lt;FE&gt;2017-04-16&lt;/FE&gt;&lt;RR&gt;66666666-6&lt;/RR&gt;&lt;RSR&gt;RECEPTOR COMODIN&lt;/RSR&gt;&lt;MNT&gt;14141&lt;/MNT&gt;&lt;IT1&gt;BEB.SPRITE 3LT&lt;/IT1&gt;&lt;CAF version="1.0"&gt;&lt;DA&gt;&lt;RE&gt;78627210-6&lt;/RE&gt;&lt;RS&gt;HIPERMERCADOS TOTTUS SA&lt;/RS&gt;&lt;TD&gt;39&lt;/TD&gt;&lt;RNG&gt;&lt;D&gt;264301001&lt;/D&gt;&lt;H&gt;269301000&lt;/H&gt;&lt;/RNG&gt;&lt;FA&gt;2017-03-07&lt;/FA&gt;&lt;RSAPK&gt;&lt;M&gt;2rKsoElolL/WTavNwU4BlcPTUZ1pfchXs8AkOq+f9RFMLpJrabg5cy8YkIhENn6qIV8MmIs8ZtcWeUHLVWCeYw==&lt;/M&gt;&lt;E&gt;Aw==&lt;/E&gt;&lt;/RSAPK&gt;&lt;IDK&gt;300&lt;/IDK&gt;&lt;/DA&gt;&lt;FRMA algoritmo="SHA1withRSA"&gt;WCk/hTdAHi41c5i44XhB4VU9nwfPooOWCvc/PSp47PirsxHNShpRBgS2LMboAJqGNejoFDlWNSpVYCzYmwtvdQ==&lt;/FRMA&gt;&lt;/CAF&gt;&lt;TSTED&gt;2017-04-16T18:05:16&lt;/TSTED&gt;&lt;/DD&gt;&lt;FRMT algoritmo="SHA1withRSA"&gt;JZ5WSvG0Bcp9g+mPXYowNzRWNyWRVWixonnAJ7pVxeOFCZpRFq4ASO9CJhXdVZd2547vpJry8CVtHjpmPX3pIA==&lt;/FRMT&gt;&lt;/TED&gt;
+ <TED version="1.0"><DD><RE>78627210-6</RE><TD>39</TD><F>264307787</F><FE>2017-04-16</FE><RR>66666666-6</RR><RSR>RECEPTOR COMODIN</RSR><MNT>14141</MNT><IT1>BEB.SPRITE 3LT</IT1><CAF version="1.0"><DA><RE>78627210-6</RE><RS>HIPERMERCADOS TOTTUS SA</RS><TD>39</TD><RNG><D>264301001</D><H>269301000</H></RNG><FA>2017-03-07</FA><RSAPK><M>2rKsoElolL/WTavNwU4BlcPTUZ1pfchXs8AkOq+f9RFMLpJrabg5cy8YkIhENn6qIV8MmIs8ZtcWeUHLVWCeYw==</M><E>Aw==</E></RSAPK><IDK>300</IDK></DA><FRMA algoritmo="SHA1withRSA">WCk/hTdAHi41c5i44XhB4VU9nwfPooOWCvc/PSp47PirsxHNShpRBgS2LMboAJqGNejoFDlWNSpVYCzYmwtvdQ==</FRMA></CAF><TSTED>2017-04-16T18:05:16</TSTED></DD><FRMT algoritmo="SHA1withRSA">JZ5WSvG0Bcp9g+mPXYowNzRWNyWRVWixonnAJ7pVxeOFCZpRFq4ASO9CJhXdVZd2547vpJry8CVtHjpmPX3pIA==</FRMT></TED>
 
 ==== Boleta de Dominó ====
- &lt;TED version="1.0"&gt;&lt;DD&gt;&lt;RE&gt;77875890-3&lt;/RE&gt;&lt;TD&gt;39&lt;/TD&gt;&lt;F&gt;8525823&lt;/F&gt;&lt;FE&gt;2017-05-02&lt;/FE&gt;&lt;RR&gt;66666666-6&lt;/RR&gt;&lt;RSR&gt;Razon Comodin&lt;/RSR&gt;&lt;MNT&gt;9940&lt;/MNT&gt;&lt;IT1&gt;Promo Vienesa $990&lt;/IT1&gt;&lt;CAF version="1.0"&gt;&lt;DA&gt;&lt;RE&gt;77875890-3&lt;/RE&gt;&lt;RS&gt;PRODUCTOS ALIMENTICIOS DOMINO FLORIDA LI&lt;/RS&gt;&lt;TD&gt;39&lt;/TD&gt;&lt;RNG&gt;&lt;D&gt;1&lt;/D&gt;&lt;H&gt;10000000&lt;/H&gt;&lt;/RNG&gt;&lt;FA&gt;2015-11-25&lt;/FA&gt;&lt;RSAPK&gt;&lt;M&gt;rsc8TSDagVbdyINAtb0XmVZ8LwGRoNZjw086BFzOQ48Ulg6VtJnfZnw2UHoy5p4kVAynnZWFGRkjr2btsdAy8w==&lt;/M&gt;&lt;E&gt;Aw==&lt;/E&gt;&lt;/RSAPK&gt;&lt;IDK&gt;300&lt;/IDK&gt;&lt;/DA&gt;&lt;FRMA algoritmo="SHA1withRSA"&gt;AHHohzMNnKF7mXtX09FeHGzZ6DRMx7xbjHLdwsYcZLBspjxp/m2Z6sut7XpY0APSnbNH1SW4vRLmgsuS3B4/dg==&lt;/FRMA&gt;&lt;/CAF&gt;&lt;TSTED&gt;2017-05-02T17:13:22&lt;/TSTED&gt;&lt;/DD&gt;&lt;FRMT algoritmo="SHA1withRSA"&gt;Trqs102FrrbImLVG2++YwuQW94TXjo9C4OQQHljj78/aWw8JINTLq47hwGvK+ZCpuidCaeLrcjNvBgMJWKG8yg==&lt;/FRMT&gt;&lt;/TED&gt;
+ <TED version="1.0"><DD><RE>77875890-3</RE><TD>39</TD><F>8525823</F><FE>2017-05-02</FE><RR>66666666-6</RR><RSR>Razon Comodin</RSR><MNT>9940</MNT><IT1>Promo Vienesa $990</IT1><CAF version="1.0"><DA><RE>77875890-3</RE><RS>PRODUCTOS ALIMENTICIOS DOMINO FLORIDA LI</RS><TD>39</TD><RNG><D>1</D><H>10000000</H></RNG><FA>2015-11-25</FA><RSAPK><M>rsc8TSDagVbdyINAtb0XmVZ8LwGRoNZjw086BFzOQ48Ulg6VtJnfZnw2UHoy5p4kVAynnZWFGRkjr2btsdAy8w==</M><E>Aw==</E></RSAPK><IDK>300</IDK></DA><FRMA algoritmo="SHA1withRSA">AHHohzMNnKF7mXtX09FeHGzZ6DRMx7xbjHLdwsYcZLBspjxp/m2Z6sut7XpY0APSnbNH1SW4vRLmgsuS3B4/dg==</FRMA></CAF><TSTED>2017-05-02T17:13:22</TSTED></DD><FRMT algoritmo="SHA1withRSA">Trqs102FrrbImLVG2++YwuQW94TXjo9C4OQQHljj78/aWw8JINTLq47hwGvK+ZCpuidCaeLrcjNvBgMJWKG8yg==</FRMT></TED>
 
 == Código útil ==
 === Generar archivo XML ===
@@ -117,7 +117,7 @@ Los certificados X509 se deben escribir con un máximo de 76 caracteres, sino, s
 
 === Verificación de firma de archivo XML recibido ===
 Podría venir firmado con SHA1+DSA o SHA1+RSA.
- <?php
+ <nowiki><?php</nowiki>
  
  /* Generar el mensaje a partir del archivo XML */
  
@@ -146,29 +146,29 @@ Podría venir firmado con SHA1+DSA o SHA1+RSA.
 === Generación de timbre electrónico ===
 Esto requiere la biblioteca TCPDF, la cual tiene un error. Más información [https://sourceforge.net/p/tcpdf/bugs/1033/ aquí].
 
- &lt;?php
+ <nowiki><?php</nowiki>
  
  /* Pruebas con PDF417 */
  
  $xml = simplexml_load_file( 'F60T33-ejemplo.xml' );
  
  $tedDom = new DOMDocument( '1.0', 'ISO-8859-1' );
- $tedDom-&gt;preserveWhiteSpace = false;
- $tedDom-&gt;loadXML( $xml-&gt;SetDTE-&gt;DTE-&gt;Documento-&gt;TED-&gt;asXML() );
+ $tedDom->preserveWhiteSpace = false;
+ $tedDom->loadXML( $xml->SetDTE->DTE->Documento->TED->asXML() );
  
- $ted = $tedDom-&gt;saveXML( $tedDom-&gt;documentElement );
+ $ted = $tedDom->saveXML( $tedDom->documentElement );
  
  require_once( 'TCPDF/tcpdf_barcodes_2d.php' );
  
  $tedObject = new TCPDF2DBarcode( $ted, 'PDF417' );
  
- echo '&lt;br /&gt;';
- echo '&lt;img src="data:image/gif;base64,';
+ echo '<br />';
+ echo '<img src="data:image/gif;base64,';
  
- $tedImage = $tedObject-&gt;getBarcodePngData();
+ $tedImage = $tedObject->getBarcodePngData();
  echo base64_encode( $tedImage );
  
- echo '" /&gt;';
+ echo '" />';
 
 == Archivos de ejemplo ==
 === Archivo PEM ===
