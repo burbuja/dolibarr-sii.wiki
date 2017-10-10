@@ -186,7 +186,7 @@ Esto requiere la biblioteca TCPDF, la cual tiene un error. Más información [ht
 Se pueden encontrar varios ejemplos en: [http://www.sii.cl/factura_electronica/formato_xml.htm FORMATO XML DE DOCUMENTOS ELECTRÓNICOS].
 
 == Nuevo módulo ==
-Un nuevo módulo debe tener al menos un archivo de descripción, el cual debe ir en la ruta <code>htdocs/''nombre_del_módulo''/core/modules/mod''NombreDelMódulo''.php</code>. Este archivo debe basarse en [https://github.com/Dolibarr/dolibarr-module-template/blob/master/core/modules/modMyModule.class.php esta plantilla].
+Un nuevo módulo debe tener al menos un archivo de descripción, el cual debe ir en la ruta <code>htdocs/nombre_del_módulo/core/modules/modNombreDelMódulo.php</code>. Este archivo debe basarse en [https://github.com/Dolibarr/dolibarr-module-template/blob/master/core/modules/modMyModule.class.php esta plantilla].
 
 === Árbol ===
  htdocs/
