@@ -190,11 +190,11 @@ Un nuevo módulo debe tener al menos un archivo de descripción, el cual debe ir
 
 === Árbol ===
  htdocs/
- +-- ''nombre_del_módulo/''
+ +-- nombre_del_módulo/
      +-- build/
      +-- core/
      |   +-- modules/
-     |   |   +-- mod''NombreDelMódulo''.php
+     |   |   +-- modNombreDelMódulo.php
      |   +-- triggers/
      +-- admin/
      +-- class/
@@ -209,7 +209,7 @@ Un nuevo módulo debe tener al menos un archivo de descripción, el cual debe ir
      +-- scripts/
      +-- sql/
      +-- themes/
-         +-- ''nombre_del_tema''/
+         +-- nombre_del_tema/
 
 == Recursos ==
 * '''[http://www.sii.cl/factura_electronica/factura_mercado/instructivo.htm INSTRUCTIVO TÉCNICO - SII]'''
