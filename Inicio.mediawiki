@@ -1,0 +1,301 @@
+Bienvenido al wiki de dolibarr-sii. Aquí podrás encontrar algunos recursos para poder desarrollar un módulo para facturación electrónica en Dolibarr. Si deseas ayudar, puedes escribirnos a través de nuestro [https://burbuja.cl/contacto/ formulario de contacto].
+
+== Instalación en Ubuntu Server ==
+Se deben ejecutar los siguientes comandos:
+ $ sudo apt update
+ $ sudo apt upgrade
+ $ sudo apt install lamp-server^
+ $ sudo apt install php7.0-curl php7.0-gd php7.0-xml unzip
+
+Se descomprime la carpeta <code>htdocs</code>, y se sube al servidor.
+
+Se accede a la base de datos:
+ $ sudo mysql -u root -p
+
+Una vez dentro, debe escribirse lo siguiente (la primera línea es experimental):
+ mysql> CREATE DATABASE dolibarr DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
+ mysql> CREATE USER 'dolibarr'@'localhost' IDENTIFIED BY 'dolibarr';
+ mysql> GRANT ALL PRIVILEGES ON dolibarr.* TO 'dolibarr'@'localhost';
+ mysql> FLUSH PRIVILEGES;
+
+== ID's de módulos ==
+Se reservó el rango que va desde el 432200 al 432399. Más información en: https://wiki.dolibarr.org/index.php/List_of_modules_id.
+
+== Tipos de documento a soportar ==
+* '''33 - Factura Electrónica'''
+* 34 - Factura No Afecta o Exenta Electrónica
+* '''39 - Boleta Electrónica'''
+* 41 - Boleta Exenta Electrónica
+* 43 - Liquidación-Factura Electrónica
+* 46 - Factura de Compra Electrónica
+* '''52 - Guía de Despacho Electrónica'''
+* '''56 - Nota de Débito Electrónica'''
+* '''61 - Nota de Crédito Electrónica'''
+* 110 - Factura de Exportación Electrónica
+* 111 - Nota de Débito de Exportación Electrónica
+* 112 - Nota de Crédito de Exportación Electrónica
+
+== Código de Autorización de Folios - CAF ==
+=== Ejemplo ===
+Más información: http://www.sii.cl/factura_electronica/instructivo_emision.pdf#page=8
+ &lt;AUTORIZACION&gt;
+ &lt;CAF version="1.0"&gt;
+ &lt;DA&gt;
+ &lt;RE&gt;&lt;/RE&gt;
+ &lt;RS&gt;&lt;/RS&gt;
+ &lt;TD&gt;&lt;/TD&gt;
+ &lt;RNG&gt;
+ &lt;D&gt;&lt;/D&gt;
+ &lt;H&gt;&lt;/H&gt;
+ &lt;/RNG&gt;
+ &lt;FA&gt;&lt;/FA&gt;
+ &lt;RSAPK&gt;
+ &lt;M&gt;&lt;/M&gt;
+ &lt;E&gt;&lt;/E&gt;
+ &lt;/RSAPK&gt;
+ &lt;IDK&gt;&lt;IDK&gt;
+ &lt;/DA&gt;
+ &lt;FRMA&gt;&lt;FRMA&gt;
+ &lt;/CAF&gt;
+ &lt;RSASK&gt;&lt;/RSASK&gt;
+ &lt;RSAPUBK&gt;&lt;/RSAPUBK&gt;
+ &lt;/AUTORIZACION&gt;
+
+== Timbre electrónico ==
+=== Glosario ===
+* TED: Timbre Electrónico del DTE
+** DD: Datos
+*** RE: RUT del Emisor
+*** TD: Tipo de DTE
+*** F: Folio de DTE
+*** FE: Fecha de Emisión (en formato AAAA-MM-DD)
+*** RR: RUT del Receptor
+*** RSR: Razón Social del Receptor (máximo 40 caracteres)
+*** MNT: Monto Total del DTE (sin decimales)
+*** IT1: Ítem 1 (máximo 40 caracteres)
+*** CAF: Código de Autorización de Folios
+**** DA:
+***** RE: RUT del Emisor
+***** RS: Razón Social
+***** TD: Tipo de DTE
+***** RNG: Rango
+****** D: Desde
+****** H: Hasta
+***** FA:
+***** RSAPK: RSA Public Key (llave pública del contribuyente)
+****** M: Módulo
+****** E: Exponente
+***** IDK: ID Key (identificación de la llave pública del SII)
+**** FRMA: Firma (del SII sobre el CAF)
+*** TSTED: Timestamp del Timbre Electrónico del DTE (en formato  AAAA-MM-DDTHH:MM:SS)
+** FRMT: Firma del Timbre Electrónico (en formato SHA1+RSA)
+
+=== Notas importantes ===
+* Se deben convertir los caracteres especiales como <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&quot;</code> y <code>&apos;</code> al formato HTML.
+* Los otros caracteres especiales, como la eñe y acentos, se deben codificar en ISO-8859-1.
+* Solo en el caso de las boletas, si no se conocen los datos del cliente, se define el RUT como <code>66666666-6</code>.
+
+=== Ejemplos ===
+Estos se extrajeron de documentos reales, usando la aplicación de Android [https://play.google.com/store/apps/details?id=mobi.pdf417 PDF417 Barcode Scan Demo App]
+
+==== Boleta de Tottus ====
+ &lt;TED version="1.0"&gt;&lt;DD&gt;&lt;RE&gt;78627210-6&lt;/RE&gt;&lt;TD&gt;39&lt;/TD&gt;&lt;F&gt;264307787&lt;/F&gt;&lt;FE&gt;2017-04-16&lt;/FE&gt;&lt;RR&gt;66666666-6&lt;/RR&gt;&lt;RSR&gt;RECEPTOR COMODIN&lt;/RSR&gt;&lt;MNT&gt;14141&lt;/MNT&gt;&lt;IT1&gt;BEB.SPRITE 3LT&lt;/IT1&gt;&lt;CAF version="1.0"&gt;&lt;DA&gt;&lt;RE&gt;78627210-6&lt;/RE&gt;&lt;RS&gt;HIPERMERCADOS TOTTUS SA&lt;/RS&gt;&lt;TD&gt;39&lt;/TD&gt;&lt;RNG&gt;&lt;D&gt;264301001&lt;/D&gt;&lt;H&gt;269301000&lt;/H&gt;&lt;/RNG&gt;&lt;FA&gt;2017-03-07&lt;/FA&gt;&lt;RSAPK&gt;&lt;M&gt;2rKsoElolL/WTavNwU4BlcPTUZ1pfchXs8AkOq+f9RFMLpJrabg5cy8YkIhENn6qIV8MmIs8ZtcWeUHLVWCeYw==&lt;/M&gt;&lt;E&gt;Aw==&lt;/E&gt;&lt;/RSAPK&gt;&lt;IDK&gt;300&lt;/IDK&gt;&lt;/DA&gt;&lt;FRMA algoritmo="SHA1withRSA"&gt;WCk/hTdAHi41c5i44XhB4VU9nwfPooOWCvc/PSp47PirsxHNShpRBgS2LMboAJqGNejoFDlWNSpVYCzYmwtvdQ==&lt;/FRMA&gt;&lt;/CAF&gt;&lt;TSTED&gt;2017-04-16T18:05:16&lt;/TSTED&gt;&lt;/DD&gt;&lt;FRMT algoritmo="SHA1withRSA"&gt;JZ5WSvG0Bcp9g+mPXYowNzRWNyWRVWixonnAJ7pVxeOFCZpRFq4ASO9CJhXdVZd2547vpJry8CVtHjpmPX3pIA==&lt;/FRMT&gt;&lt;/TED&gt;
+
+==== Boleta de Dominó ====
+ &lt;TED version="1.0"&gt;&lt;DD&gt;&lt;RE&gt;77875890-3&lt;/RE&gt;&lt;TD&gt;39&lt;/TD&gt;&lt;F&gt;8525823&lt;/F&gt;&lt;FE&gt;2017-05-02&lt;/FE&gt;&lt;RR&gt;66666666-6&lt;/RR&gt;&lt;RSR&gt;Razon Comodin&lt;/RSR&gt;&lt;MNT&gt;9940&lt;/MNT&gt;&lt;IT1&gt;Promo Vienesa $990&lt;/IT1&gt;&lt;CAF version="1.0"&gt;&lt;DA&gt;&lt;RE&gt;77875890-3&lt;/RE&gt;&lt;RS&gt;PRODUCTOS ALIMENTICIOS DOMINO FLORIDA LI&lt;/RS&gt;&lt;TD&gt;39&lt;/TD&gt;&lt;RNG&gt;&lt;D&gt;1&lt;/D&gt;&lt;H&gt;10000000&lt;/H&gt;&lt;/RNG&gt;&lt;FA&gt;2015-11-25&lt;/FA&gt;&lt;RSAPK&gt;&lt;M&gt;rsc8TSDagVbdyINAtb0XmVZ8LwGRoNZjw086BFzOQ48Ulg6VtJnfZnw2UHoy5p4kVAynnZWFGRkjr2btsdAy8w==&lt;/M&gt;&lt;E&gt;Aw==&lt;/E&gt;&lt;/RSAPK&gt;&lt;IDK&gt;300&lt;/IDK&gt;&lt;/DA&gt;&lt;FRMA algoritmo="SHA1withRSA"&gt;AHHohzMNnKF7mXtX09FeHGzZ6DRMx7xbjHLdwsYcZLBspjxp/m2Z6sut7XpY0APSnbNH1SW4vRLmgsuS3B4/dg==&lt;/FRMA&gt;&lt;/CAF&gt;&lt;TSTED&gt;2017-05-02T17:13:22&lt;/TSTED&gt;&lt;/DD&gt;&lt;FRMT algoritmo="SHA1withRSA"&gt;Trqs102FrrbImLVG2++YwuQW94TXjo9C4OQQHljj78/aWw8JINTLq47hwGvK+ZCpuidCaeLrcjNvBgMJWKG8yg==&lt;/FRMT&gt;&lt;/TED&gt;
+
+== Código útil ==
+=== Generar archivo XML ===
+Los certificados X509 se deben escribir con un máximo de 76 caracteres, sino, se debe insertar un salto de línea.
+* http://www.sii.cl/factura_electronica/instructivo_emision.pdf
+* http://php.net/manual/en/simplexmlelement.addchild.php
+* http://php.net/manual/es/function.openssl-x509-parse.php
+* http://lenguajedemaquinas.blogspot.cl/2013/05/como-firmar-el-dte.html
+* http://lenguajedemaquinas.blogspot.cl/2013/04/libro-de-compra-venta-en-formato-plano.html
+* http://lenguajedemaquinas.blogspot.cl/2013/04/libros-compra-venta-iecv-procesamiento.html
+* http://lenguajedemaquinas.blogspot.cl/2013/04/codificacion-correcta-de-dte-y-iecv-en.html
+* http://stackoverflow.com/questions/3212982/need-to-write-xml-using-php-how
+* http://stackoverflow.com/questions/4456244/how-do-you-merge-two-xml-documents-in-php-using-simplexml
+* http://code.runnable.com/UoHv1JE3L7YdAADj/how-to-create-a-simple-xml-for-php-and-xmlwriter
+
+=== Verificación de firma de archivo XML recibido ===
+Podría venir firmado con SHA1+DSA o SHA1+RSA.
+ <?php
+ 
+ /* Generar el mensaje a partir del archivo XML */
+ 
+ $xml = simplexml_load_file( 'F60T33-ejemplo.xml' );
+ 
+ $ddDom = new DOMDocument( '1.0', 'ISO-8859-1' );
+ $ddDom->preserveWhiteSpace = false;
+ $ddDom->loadXML( $xml->SetDTE->DTE->Documento->TED->DD->asXML() );
+ 
+ $dd = $ddDom->saveXML( $ddDom->documentElement );
+ 
+ /* Realizar la firma */
+ 
+ $pk = openssl_pkey_get_private( 'file://./pk.pem' );
+ openssl_sign( $dd, $signature, $pk );
+ openssl_free_key( $pk );
+ 
+ /* Verificar */
+ 
+ if ( base64_encode( $signature ) == $xml->SetDTE->DTE->Documento->TED->FRMT ) {
+ 	echo 'OK';
+ } else {
+ 	echo 'Algo falló';
+ }
+
+=== Generación de timbre electrónico ===
+Esto requiere la biblioteca TCPDF, la cual tiene un error. Más información [https://sourceforge.net/p/tcpdf/bugs/1033/ aquí].
+
+ &lt;?php
+ 
+ /* Pruebas con PDF417 */
+ 
+ $xml = simplexml_load_file( 'F60T33-ejemplo.xml' );
+ 
+ $tedDom = new DOMDocument( '1.0', 'ISO-8859-1' );
+ $tedDom-&gt;preserveWhiteSpace = false;
+ $tedDom-&gt;loadXML( $xml-&gt;SetDTE-&gt;DTE-&gt;Documento-&gt;TED-&gt;asXML() );
+ 
+ $ted = $tedDom-&gt;saveXML( $tedDom-&gt;documentElement );
+ 
+ require_once( 'TCPDF/tcpdf_barcodes_2d.php' );
+ 
+ $tedObject = new TCPDF2DBarcode( $ted, 'PDF417' );
+ 
+ echo '&lt;br /&gt;';
+ echo '&lt;img src="data:image/gif;base64,';
+ 
+ $tedImage = $tedObject-&gt;getBarcodePngData();
+ echo base64_encode( $tedImage );
+ 
+ echo '" /&gt;';
+
+== Archivos de ejemplo ==
+=== Archivo PEM ===
+ <nowiki>-----BEGIN RSA PRIVATE KEY-----</nowiki>
+ MIIBOwIBAAJBANGuDuim8fEI9yuIlkj+MOyp3mWHifoP6a4oWLSBKJSrd3MpEsZd
+ czvL0l7t/e0IU5rF+0gRLnU1Mfvtsw1wYWcCAQMCQQCLyV9FxKFLW09yWw7bVCCd
+ xpRDr7FRX/EexZB4VhsNxm/vtJfDZyYle0Lfy42LlcsXxPm1w6Q6NnjuW+AeBy67
+ AiEA7iMi5q5xjswqq+49RP55o//jqdZL/pC9rdnUKxsNRMMCIQDhaHdIctErN2hC
+ IP9knS3+9zra4R+5jSXOvI+3xVhWjQIhAJ7CF0R0S7SIHHKe04NUURf/7RvkMqm1
+ 08k74sdnXi3XAiEAlkWk2vc2HM+a1sCqQxNz/098ketqe7NuidMKeoOQObMCIQCk
+ FAMS9IcPcMjk7zI2r/4EEW63PSXyN7MFAX7TYe25mw==
+ <nowiki>-----END RSA PRIVATE KEY-----</nowiki>
+
+=== Archivo XML ===
+Se pueden encontrar varios ejemplos en: [http://www.sii.cl/factura_electronica/formato_xml.htm FORMATO XML DE DOCUMENTOS ELECTRÓNICOS].
+
+== Nuevo módulo ==
+Un nuevo módulo debe tener al menos un archivo de descripción, el cual debe ir en la ruta <code>htdocs/''nombre_del_módulo''/core/modules/mod''NombreDelMódulo''.php</code>. Este archivo debe basarse en [https://github.com/Dolibarr/dolibarr-module-template/blob/master/core/modules/modMyModule.class.php esta plantilla].
+
+=== Árbol ===
+ htdocs/
+ +-- ''nombre_del_módulo/''
+     +-- build/
+     +-- core/
+     |   +-- modules/
+     |   |   +-- mod''NombreDelMódulo''.php
+     |   +-- triggers/
+     +-- admin/
+     +-- class/
+     +-- css/
+     +-- docs/
+     +-- img/
+     +-- langs/
+     |   +-- en_US/
+     |   +-- es_CL/
+     |   +-- es_ES/
+     +-- lib/
+     +-- scripts/
+     +-- sql/
+     +-- themes/
+         +-- ''nombre_del_tema''/
+
+== Recursos ==
+* '''[http://www.sii.cl/factura_electronica/factura_mercado/instructivo.htm INSTRUCTIVO TÉCNICO - SII]'''
+* [http://www.ucodice.com/articles/how-to-modify-dolibarr-invoice/ How to modify Dolibarr invoice]
+
+=== Videos ===
+* [https://www.youtube.com/watch?v=H3lUukG-t0Y Dolibarr Factronica - Factura Electrónica SII Chile]
+* [https://www.youtube.com/watch?v=UZR5FnCscac Demo Módulo de Facturación electrónica SII Chile para Dolibarr]
+* [https://www.youtube.com/watch?v=DpayTcbjPS8 Factura Electronica con Dolibarr]
+* https://youtu.be/ZLRxZ58b-w4
+
+=== DTE ===
+* http://www.sii.cl/factura_electronica/
+** http://www.sii.cl/factura_electronica/formato_xml.htm
+** http://www.sii.cl/factura_electronica/formato_dte.pdf
+** http://www.sii.cl/factura_electronica/formato_iecv.pdf
+** http://www.sii.cl/factura_electronica/instructivo_emision.pdf
+** '''http://www.sii.cl/factura_electronica/manual_muestras_impresas.pdf'''
+** '''http://www.sii.cl/factura_electronica/manual_certificacion.pdf''' (podría ser este el documento más importante)
+* '''[http://repositorio.uchile.cl/bitstream/handle/2250/131036/Modelo-de-soluci%C3%B3n-para-documentos-tributarios-electr%C3%B3nicos-en-.pdf?sequence=1 MODELO DE SOLUCIÓN PARA DOCUMENTOS TRIBUTARIOS ELECTRÓNICOS EN DISPOSITIVOS MÓVILES]'''
+* [http://www2.elo.utfsm.cl/~lsb/elo211/aplicaciones/Abel/vantisttl/datos/Memoria%20Factura%20Elect%A2nica.doc Oportunidades de Negocios en torno a la Factura Electrónica]
+* '''[https://www.edreams.cl/factura-electronica-chile-libros-pymes-sii/ FACTURA ELECTRÓNICA SII CHILE : FIRMAR LIBROS CONTABLES]'''
+* [http://blog.jose.cl/post/24199794426/etapas-para-la-generaci%C3%B3n-y-env%C3%ADo-de-dte-al-sii Etapas para la generación y envío de DTE al SII]
+* PHP:
+** [http://php.net/manual/es/book.xsl.php XSL (en PHP)]
+** [http://php.net/manual/es/sdo-das-xml.examples.php Ejemplos - DAS XML de SDO (en PHP)]
+** [http://php.net/manual/es/domdocument.schemavalidate.php DOMDocument::schemaValidate]
+* Defontana:
+** [https://defontana.atlassian.net/wiki/pages/viewpage.action?pageId=21726069 Factura electrónica]
+** [https://defontana.atlassian.net/wiki/pages/viewpage.action?pageId=37453861 ¿Cómo descargar desde el SII, los folios o CAF a mi computador y luego cargarlos al sistema ERP?]
+* Random:
+** [http://clientes.random.cl/productos/campos-opcionales-factura-electronica/ Campos opcionales Factura Electrónica]
+
+=== Dolibarr ===
+* '''[https://wiki.dolibarr.org/index.php/Desarrollo_de_un_m%C3%B3dulo Desarrollo de un módulo]'''
+* '''Módulo para crear PDF y códigos de barra (como el PDF417): [https://tcpdf.org/examples/example_050/ TCPDF]'''
+
+=== Repositorios útiles ===
+* [https://github.com/FacTronica Factronica en GitHub]
+* [https://github.com/dansanti/l10n_cl_dte Facturación electrónica chilena para Odoo]
+** '''[https://github.com/dansanti/l10n_cl_dte/blob/9.0/models/invoice.py dansanti / l10n_cl_dte / models / invoice.py]''' → Sirve para darse una idea al crear archivos XML, PDF, etc.
+* [https://github.com/dansanti/l10n_cl_libro_compra_venta Libros de compra - venta, boletas y consumo de folios de boletas]
+* [https://github.com/dansanti/l10n_cl_dte_point_of_sale  Boleta y factura electrónica para punto de ventas Odoo]
+* [https://github.com/pruebadefensa/DTE Repositorio de prototipo proyecto facturación electrónica]
+* [https://github.com/farosinv/odoo_cl_dte Emisión de documentos tributarios electrónicos, localización chilena]
+* [https://github.com/odoo-chile/l10n_cl_dte odoo-chile / l10n_cl_dte]
+* [https://github.com/isos/experimentos_dte Este repositorio es para unir diferentes experimentos con DTE] (ver otros)
+* [https://github.com/escobaralex/consultarDTE Web realizada para consultar DTE]
+* [https://github.com/leonardobarrientosc/4000-BCTIC-LIBREDTE-API/tree/master/FRONTEND API GENERATOR FOR LIBRE DTE]
+* [https://github.com/rodrigore/sii_chile Port de la gema sii_chile] → Verifica la situación tributaria.
+* [https://github.com/vladimirprieto/indicadores_sii Métodos para rescatar en línea los indicadores económicos de SII de Chile]
+* [https://github.com/vladimirprieto/sii_bak2csv Convertidor de Respaldos XML SII (Chile) a CSV]
+* [https://github.com/mdurant/gestion_empresa_web Sistema WEB basado en LAMP con IReport + XML con miras a movimientos electrónicos del SII]
+* [https://github.com/LibreDTE/libredte-lib/ Biblioteca PHP para facturación electrónica en Chile]
+** '''[https://github.com/LibreDTE/libredte-lib/blob/master/lib/FirmaElectronica.php LibreDTE / libredte-lib / lib / FirmaElectronica.php]''' → Sirve para darse una idea de cómo manejar las firmas digitales.
+* https://github.com/eguenul/appdte
+
+=== Foros útiles ===
+* [https://groups.google.com/d/topic/chile.comp.unix/U3JHJrhiewE/discussion <nowiki>[OT?]</nowiki> desarrollo factura electronica]
+* [https://groups.google.com/forum/#!forum/libredte LibreDTE ¡facturación electrónica libre para Chile!]
+
+=== Blogs útiles ===
+* [http://lenguajedemaquinas.blogspot.cl/ Factura Electrónica Desarrolladores .Net]
+** '''http://lenguajedemaquinas.blogspot.cl/2013/05/ejemplo-timbre-electronico-del-dte.html'''
+** http://lenguajedemaquinas.blogspot.cl/2013/04/como-recuperae-el-token-del-sii.html
+** http://lenguajedemaquinas.blogspot.cl/2013/02/autentificacion-automatica-contra-el-sii_28.html
+** http://lenguajedemaquinas.blogspot.cl/2013/02/como-firmar-la-semilla.html
+** http://lenguajedemaquinas.blogspot.cl/2013/02/solicitar-semilla-al-sii.html
+** http://lenguajedemaquinas.blogspot.cl/2013/02/conectarse-automaticamente-al-sii.html
+** http://lenguajedemaquinas.blogspot.cl/2007/09/dar-formato-fechas-con-xslt.html
+** http://lenguajedemaquinas.blogspot.cl/2017/05/web-service-de-consulta-y-registro-de.html
+** http://lenguajedemaquinas.blogspot.cl/2015/08/cesion-de-documentos-electronicos-dte.html
+** http://lenguajedemaquinas.blogspot.cl/2014/02/agregar-documento-dte-base-de-datos-sql.html
+** http://lenguajedemaquinas.blogspot.cl/2014/02/verificacion-de-firma-dte.html
+** http://lenguajedemaquinas.blogspot.cl/2013/07/flujo-basico-modulo-recepcion-dte.html
+* [http://superfactura.cl/blog/ SuperFactura]
+** '''http://superfactura.cl/blog/facturas-electronicas-con-impuestos-adicionales/'''
+
+=== Exigencias especiales de clientes que usan SAP ===
+* [http://www.tecsys.cl/anglo/Referencias_oc.pdf AngloAmerican]
+* [http://qa.copec.cl/wp7/wps/wcm/connect/3d342e28-0d2b-40f5-9d6c-2a8bf8fd790e/Requerimiento+Proveedores.pdf?MOD=AJPERES COPEC]
+* [https://www.chilquinta.cl/uploads/2016/08/20160805184247-instructivorecepeciondocumentostributarioselectronicosgrupodeempresaschilquintaparaproveedores.pdf Chilquinta]
+* [http://www.capmineria.cl/wp-content/uploads/2016/03/cap_mineria_manual_facturacion_electronica_cmp.pdf Compañía Minera del Pacífico]
+* [http://proveedores.collahuasi.cl/Requermientos%20FEL%20Collahuasi_proveedores.pdf Collahuasi]
+* [https://www.codelco.com/prontus_codelco/site/artic/20110719/asocfile/20110719104719/indicaciones_de_referencias_para_dte_emitidos_a_codelcochile2016.pdf CODELCO]
+** [http://www.sii.cl/factura_electronica/curso/index.html Curso en sitio web del SII]
