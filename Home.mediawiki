@@ -288,7 +288,7 @@ Un nuevo módulo debe tener al menos un archivo de descripción, el cual debe ir
 * [http://superfactura.cl/blog/ SuperFactura]
 ** '''http://superfactura.cl/blog/facturas-electronicas-con-impuestos-adicionales/'''
 
-=== Exigencias especiales de clientes que usan SAP ===
+=== Exigencias especiales de ciertos clientes ===
 * [http://www.tecsys.cl/anglo/Referencias_oc.pdf AngloAmerican]
 * [http://qa.copec.cl/wp7/wps/wcm/connect/3d342e28-0d2b-40f5-9d6c-2a8bf8fd790e/Requerimiento+Proveedores.pdf?MOD=AJPERES COPEC]
 * [https://www.chilquinta.cl/uploads/2016/08/20160805184247-instructivorecepeciondocumentostributarioselectronicosgrupodeempresaschilquintaparaproveedores.pdf Chilquinta]
